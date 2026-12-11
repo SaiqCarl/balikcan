@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALIKAN | Store it. Balikan mo.</title>
+  <style>
+    :root{
+      --navy:#102b46; --blue:#1769aa; --teal:#16a085; --gold:#f5b942;
+      --ink:#1e293b; --muted:#64748b; --bg:#f4f7fb; --white:#fff;
+      --line:#e2e8f0; --danger:#c0392b; --shadow:0 14px 40px rgba(16,43,70,.10);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    .topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+    .nav{max-width:1150px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:1.5rem;font-weight:900;letter-spacing:1px;color:var(--navy)}
+    .brand span{color:var(--teal)}
+    .navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:.93rem;font-weight:650}
+    .navlinks a:hover{color:var(--teal)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:12px 17px;font-weight:750;cursor:pointer;transition:.2s;background:var(--blue);color:white}
+    .btn:hover{filter:brightness(.93);transform:translateY(-1px)}
+    .btn.secondary{background:#e8f3fb;color:var(--navy)}
+    .btn.teal{background:var(--teal)}
+    .btn.gold{background:var(--gold);color:var(--navy)}
+    .btn.small{padding:8px 11px;font-size:.85rem}
+    .hero{background:linear-gradient(120deg,#102b46 0%,#1769aa 65%,#16a085 100%);color:white;padding:76px 22px 70px}
+    .hero-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:45px}
+    .eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:#bdece3}
+    h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.05;margin:12px 0 20px}
+    .hero p{font-size:1.15rem;max-width:610px;color:#e3eef8}
+    .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-card{background:#fff;color:var(--ink);border-radius:22px;padding:27px;box-shadow:var(--shadow);transform:rotate(1deg)}
+    .locker-visual{background:linear-gradient(135deg,#e5f6f2,#eaf3fc);border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .locker-visual div{height:90px;border-radius:10px;background:linear-gradient(145deg,#163d5d,#245b7e);border:3px solid #91b5c9;display:flex;align-items:center;justify-content:center;color:#d9f3f1;font-size:1.3rem}
+    .hero-card h3{margin:20px 0 4px}
+    .hero-card p{color:var(--muted);font-size:.95rem;margin:0}
+    .wrap{max-width:1150px;margin:auto;padding:65px 22px}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 35px}
+    .section-head h2{font-size:2.15rem;color:var(--navy);margin:0 0 8px}
+    .section-head p{color:var(--muted);margin:0}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 6px 20px rgba(16,43,70,.04)}
+    .card h3{margin:8px 0;color:var(--navy)}
+    .icon{font-size:2rem}
+    .price{font-size:2rem;font-weight:900;color:var(--teal);margin:10px 0}
+    .muted{color:var(--muted)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .step{background:#fff;padding:20px;border-radius:14px;border:1px solid var(--line)}
+    .step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e4f4f0;color:var(--teal);margin-bottom:10px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+    .booking-layout{display:grid;grid-template-columns:1fr .8fr;gap:25px;align-items:start}
+    label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+    input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white}
+    input:focus,select:focus,textarea:focus{outline:2px solid #b9e4dc;border-color:var(--teal)}
+    .formrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .summary{background:#eff8f6;border-radius:14px;padding:20px}
+    .summary .total{font-size:2rem;font-weight:900;color:var(--teal)}
+    .notice{padding:12px 14px;border-radius:10px;background:#fff8e6;color:#75540b;font-size:.88rem;margin-top:15px}
+    .result{margin-top:15px;padding:15px;border-radius:10px;background:#e7f6ef;color:#145c40;display:none;white-space:pre-wrap}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+    .tab{padding:10px 14px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+    .tab.active{background:var(--navy);color:#fff}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;background:#fff}
+    th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:.9rem}
+    th{background:#f1f5f9;color:var(--navy)}
+    .status{font-size:.78rem;padding:4px 8px;border-radius:20px;background:#e5f6ee;color:#17633d;font-weight:800}
+    .status.occupied{background:#fff0db;color:#88540a}
+    .footer{background:var(--navy);color:#d7e5f0;padding:35px 22px;text-align:center}
+    .footer strong{color:#fff;font-size:1.3rem}
+    .hidden{display:none!important}
+    .toast{position:fixed;bottom:20px;right:20px;background:#102b46;color:white;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);display:none;z-index:30}
+    @media(max-width:850px){.hero-inner,.booking-layout{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav{align-items:flex-start}.navlinks{gap:10px}}
+    @media(max-width:520px){.steps,.formrow{grid-template-columns:1fr}.nav{flex-direction:column}.hero{padding-top:48px}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#home">BALI<span>KAN</span></a>
+    <div class="navlinks">
+      <a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#book">Book a locker</a>
+      <a href="#retrieve">Retrieve</a><a href="#admin">Admin</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Your travel-day save</div>
+        <h1>Don’t surrender it.<br>Store it. <span style="color:#bdece3">Balikan mo.</span></h1>
+        <p>Smart self-service lockers near terminal security. Store prohibited or over-limit items securely, continue your journey, and retrieve them later—or send them home.</p>
+        <div class="actions"><a class="btn gold" href="#book">Reserve a locker</a><a class="btn secondary" href="#how">See how it works</a></div>
+      </div>
+      <div class="hero-card">
+        <div class="locker-visual"><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div><div>🔒</div></div>
+        <h3>Secure storage, in minutes</h3><p>Self-service • Convenient • 24/7 concept</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="how">
+    <div class="section-head"><h2>How BALIKAN works</h2><p>Four simple steps to keep your belongings safe while you travel.</p></div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Scan & choose</h3><p class="muted">Scan the kiosk QR and select a locker size.</p></div>
+      <div class="step"><b>2</b><h3>Link & pay</h3><p class="muted">Choose a payment option in this prototype.</p></div>
+      <div class="step"><b>3</b><h3>Lock & go</h3><p class="muted">Receive a simulated PIN and booking receipt.</p></div>
+      <div class="step"><b>4</b><h3>Balikan</h3><p class="muted">Claim it, send a Balik-Pass, or request delivery.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="pricing" style="padding-top:0">
+    <div class="section-head"><h2>Simple starting prices</h2><p>Prototype Day 1 rates. Longer storage may incur additional daily charges.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="icon">🧳</div><h3>Small locker</h3><p class="muted">For compact personal items</p><div class="price">₱500 <small style="font-size:.8rem">/ Day 1</small></div><button class="btn" onclick="selectSize('Small')">Choose Small</button></div>
+      <div class="card"><div class="icon">🎒</div><h3>Medium locker</h3><p class="muted">For bags and multiple items</p><div class="price">₱750 <small style="font-size:.8rem">/ Day 1</small></div><button class="btn" onclick="selectSize('Medium')">Choose Medium</button></div>
+      <div class="card"><div class="icon">🧳</div><h3>Large locker</h3><p class="muted">For larger baggage</p><div class="price">₱1,000 <small style="font-size:.8rem">/ Day 1</small></div><button class="btn" onclick="selectSize('Large')">Choose Large</button></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="book" style="background:#eaf2f8;max-width:none">
+    <div style="max-width:1150px;margin:auto">
+      <div class="section-head"><h2>Book your locker</h2><p>Demo reservation flow. It saves bookings in this browser only.</p></div>
+      <div class="booking-layout">
+        <form class="panel" id="bookingForm">
+          <label for="customer">Your name</label><input id="customer" required placeholder="Full name">
+          <label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com">
+          <div class="formrow">
+            <div><label for="terminal">Terminal</label><select id="terminal"><option>Batangas Port</option><option>PITX</option><option>NAIA</option><option>Clark Airport</option></select></div>
+            <div><label for="size">Locker size</label><select id="size" onchange="updatePrice()"><option value="Small">Small</option><option value="Medium">Medium</option><option value="Large">Large</option></select></div>
+          </div>
+          <div class="formrow">
+            <div><label for="days">Storage duration</label><select id="days" onchange="updatePrice()"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option></select></div>
+            <div><label for="payment">Payment method</label><select id="payment"><option>GCash (demo)</option><option>Maya (demo)</option><option>Card (demo)</option></select></div>
+          </div>
+          <label><input type="checkbox" id="declaration" required style="width:auto;margin-right:8px">I declare that my item is permitted for storage and not dangerous or illegal.</label>
+          <div class="notice">No firearms, ammunition, explosives, flammables, illegal items, or other dangerous goods. This demo does not process real payments.</div>
+          <p><button class="btn teal" type="submit">Confirm demo booking</button></p>
+          <div class="result" id="bookingResult"></div>
+        </form>
+        <aside class="panel">
+          <h3>Reservation summary</h3><p class="muted">Selected storage details</p>
+          <div class="summary"><p id="summarySize">Small locker</p><p id="summaryDays">1 day</p><div class="total" id="summaryTotal">₱500</div><p class="muted">Estimated demo total</p></div>
+          <p class="muted">After confirmation, a demo booking reference and locker PIN will be shown. Keep the PIN private.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="retrieve">
+    <div class="section-head"><h2>Retrieve or send your item</h2><p>Choose how your stored item gets back to you.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="icon">🔑</div><h3>Self-Claim</h3><p class="muted">Enter your booking PIN to look up your demo reservation.</p><label for="claimPin">Locker PIN</label><input id="claimPin" placeholder="Enter PIN"><button class="btn" style="margin-top:12px" onclick="claimItem()">Look up booking</button><div class="result" id="claimResult"></div></div>
+      <div class="card"><div class="icon">👨‍👩‍👧</div><h3>Balik-Pass</h3><p class="muted">Generate a one-time pass for a trusted family member to claim your item with valid ID.</p><label for="passPin">Your booking PIN</label><input id="passPin" placeholder="Enter PIN"><label for="passName">Authorized person</label><input id="passName" placeholder="Name on valid ID"><button class="btn teal" style="margin-top:12px" onclick="makePass()">Generate demo pass</button><div class="result" id="passResult"></div></div>
+      <div class="card"><div class="icon">🚚</div><h3>Balik-Ship</h3><p class="muted">Request delivery to your home address.</p><label for="shipPin">Your booking PIN</label><input id="shipPin" placeholder="Enter PIN"><label for="address">Delivery address</label><textarea id="address" rows="2" placeholder="Complete address"></textarea><button class="btn gold" style="margin-top:12px" onclick="shipItem()">Request demo delivery</button><div class="result" id="shipResult"></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="admin" style="padding-top:0">
+    <div class="section-head"><h2>Admin dashboard</h2><p>Demo view of bookings saved on this browser. Not a secured production admin system.</p></div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Locker bookings</h3><button class="btn secondary small" onclick="renderAdmin()">Refresh table</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Terminal</th><th>Size</th><th>Days</th><th>Amount</th><th>Status</th></tr></thead><tbody id="adminRows"><tr><td colspan="7">No bookings yet.</td></tr></tbody></table></div>
+      <p class="muted">Prototype data is stored with browser localStorage. Clearing browser data will remove it. Do not use real customer or payment details.</p>
+    </div>
+  </section>
+</main>
+<footer class="footer"><strong>BALIKAN</strong><p>Don’t surrender it. Store it. Balikan mo.</p><small>Student business concept prototype • Not a live locker or payment service</small></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+  const rates = {Small:500, Medium:750, Large:1000};
+  const extraRates = {Small:100, Medium:150, Large:200};
+  let bookings = JSON.parse(localStorage.getItem("balikanBookings") || "[]");
+
+  function amount(size, days){
+    return rates[size] + Math.max(0, Number(days)-1) * extraRates[size];
+  }
+  function updatePrice(){
+    const size=document.getElementById("size").value;
+    const days=document.getElementById("days").value;
+    document.getElementById("summarySize").textContent=size+" locker";
+    document.getElementById("summaryDays").textContent=days+" day"+(days>1?"s":"");
+    document.getElementById("summaryTotal").textContent="₱"+amount(size,days).toLocaleString("en-PH");
+  }
+  function selectSize(size){
+    document.getElementById("size").value=size;
+    updatePrice();
+    document.getElementById("book").scrollIntoView({behavior:"smooth"});
+  }
+  function saveBookings(){
+    localStorage.setItem("balikanBookings",JSON.stringify(bookings));
+    renderAdmin();
+  }
+  function showResult(id,message){
+    const el=document.getElementById(id);el.textContent=message;el.style.display="block";
+  }
+  function makePin(){return String(Math.floor(100000+Math.random()*900000));}
+  function toast(message){
+    const el=document.getElementById("toast");el.textContent=message;el.style.display="block";
+    setTimeout(()=>el.style.display="none",2800);
+  }
+  document.getElementById("bookingForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    const size=document.getElementById("size").value,days=Number(document.getElementById("days").value);
+    const booking={
+      ref:"BK-"+Date.now().toString().slice(-6),name:document.getElementById("customer").value.trim(),
+      email:document.getElementById("email").value.trim(),terminal:document.getElementById("terminal").value,
+      size,days,amount:amount(size,days),payment:document.getElementById("payment").value,
+      pin:makePin(),status:"Reserved",created:new Date().toLocaleString()
+    };
+    bookings.unshift(booking);saveBookings();
+    showResult("bookingResult",`Booking confirmed (DEMO)!\nReference: ${booking.ref}\nLocker PIN: ${booking.pin}\nTerminal: ${booking.terminal}\nLocker: ${booking.size}\nDuration: ${booking.days} day(s)\nDemo total: ₱${booking.amount.toLocaleString("en-PH")}\nPayment: ${booking.payment}\n\nNo real payment was collected. Save your PIN for the demo retrieval flow.`);
+    toast("Demo booking saved!");
+  });
+  function findBooking(pin){return bookings.find(b=>b.pin===String(pin).trim());}
+  function claimItem(){
+    const b=findBooking(document.getElementById("claimPin").value);
+    showResult("claimResult",b?`Booking found: ${b.ref}\nLocker: ${b.size}\nStatus: ${b.status}\nDemo action: item marked as claimed.`:"No booking found for that PIN.");
+    if(b){b.status="Claimed";saveBookings();}
+  }
+  function makePass(){
+    const b=findBooking(document.getElementById("passPin").value);
+    const name=document.getElementById("passName").value.trim();
+    if(!b||!name){showResult("passResult","Enter a valid demo PIN and authorized person's name.");return;}
+    b.status="Balik-Pass issued";b.authorized=name;saveBookings();
+    showResult("passResult",`Demo Balik-Pass created!\nOne-time pass: BP-${makePin()}\nAuthorized person: ${name}\nBooking: ${b.ref}\nReminder: production service should verify valid ID and securely expire/revoke passes.`);
+  }
+  function shipItem(){
+    const b=findBooking(document.getElementById("shipPin").value);
+    const address=document.getElementById("address").value.trim();
+    if(!b||!address){showResult("shipResult","Enter a valid demo PIN and delivery address.");return;}
+    b.status="Balik-Ship requested";b.delivery=address;saveBookings();
+    showResult("shipResult",`Demo delivery request created for ${b.ref}.\nAddress: ${address}\nCourier fee + ₱99 service fee would apply.\nNo real courier has been booked.`);
+  }
+  function renderAdmin(){
+    const tbody=document.getElementById("adminRows");
+    if(!bookings.length){tbody.innerHTML='<tr><td colspan="7">No bookings yet.</td></tr>';return;}
+    tbody.innerHTML=bookings.map(b=>`<tr><td>${b.ref}</td><td>${escapeHtml(b.name)}</td><td>${escapeHtml(b.terminal)}</td><td>${b.size}</td><td>${b.days}</td><td>₱${b.amount.toLocaleString("en-PH")}</td><td><span class="status ${b.status!=="Reserved"?"occupied":""}">${escapeHtml(b.status)}</span></td></tr>`).join("");
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  updatePrice();renderAdmin();
+</script>
+</body>
+</html>
